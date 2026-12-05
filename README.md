@@ -7,6 +7,7 @@ Bouwt de apk van Captain Orderdesk (orderdesk/) en Captain Compliance (was Capta
 |---|---|---|---|
 | `orderdesk/` | Captain (Orderdesk) | 3.57.4 | 29 |
 | `inspectie/` | Captain Compliance | 0.8.0 | 16 |
+| `orderdesk-starter/` | Orderdesk (eigen icoon; opent het Orderdesk-dashboard in de Captain-app) | 1.0.0 | 1 |
 
 Openbare repo: er staan geen sleutels, wachtwoorden, adressen of saldi in. De ondertekensleutel komt alleen uit de vier repository-secrets.
 Het eigen Tailscale-adres is in voorbeeldteksten vervangen door `jouw-pc.jouw-tailnet.ts.net`.

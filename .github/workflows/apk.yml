@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [orderdesk, inspectie]
+        app: [orderdesk, inspectie, orderdesk-starter]
     steps:
       - uses: actions/checkout@v4
       - name: Ondertekensleutel uit de secrets

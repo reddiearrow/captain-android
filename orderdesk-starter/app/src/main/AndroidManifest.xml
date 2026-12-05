@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ⚓ Orderdesk-starter 1.0.0: een eigen Orderdesk-icoon. Opent direct het Orderdesk-dashboard in de Captain-app
+     (met de beveiliging en koppeling van die app). Zelf heeft deze app geen rechten en bewaart hij niets. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="nl.schipper.orderdesk" />
+    </queries>
+    <application android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:allowBackup="false">
+        <activity android:name=".Start" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
