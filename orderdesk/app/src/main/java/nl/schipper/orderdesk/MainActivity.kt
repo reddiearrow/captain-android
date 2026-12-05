@@ -310,13 +310,19 @@ class MainActivity : AppCompatActivity() {
         val basis = opslag.url ?: return false
         val host = Uri.parse(basis).host ?: return false
         when (doel) {
-            "captain", "start" -> web.loadUrl("https://$host:8443/genesis/")   // 3.57.3: Captain = het dashboard van de pc
-            "genesis" -> web.loadUrl("https://$host:8443/genesis/apps")          // 3.57.3: Genesis = programma's en knooppunt
+            "captain", "start" -> web.loadUrl(viaOrderdesk(basis, "/genesis/"))     // 3.57.4: dashboard van de pc, via Orderdesk 3.57.1
+            "genesis" -> web.loadUrl(viaOrderdesk(basis, "/genesis/apps"))          // 3.57.4: Genesis = programma's en knooppunt
             "inspectie" -> web.loadUrl("https://$host:8443/")
             "nu" -> load(basis, "nu")                                  // 3.54.1: Orderdesk-dashboard
-            else -> web.loadUrl("https://$host:8443/genesis/")
+            else -> web.loadUrl(viaOrderdesk(basis, "/genesis/"))
         }
         return true
+    }
+
+    /** 3.57.4: het adres van Orderdesk kent de app al; Orderdesk 3.57.1 geeft /genesis door aan Genesis (alleen kijken). */
+    private fun viaOrderdesk(basis: String, pad: String): String {
+        val u = Uri.parse(basis)
+        return Uri.Builder().scheme(u.scheme).encodedAuthority(u.encodedAuthority).encodedPath(pad).build().toString()
     }
 
     override fun onNewIntent(intent: Intent) {

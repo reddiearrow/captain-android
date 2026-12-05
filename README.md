@@ -5,7 +5,7 @@ Bouwt de apk van Captain Orderdesk (orderdesk/) en Captain Compliance (was Capta
 ## Versies (5-12-2026)
 | Map | App | Versie | versionCode |
 |---|---|---|---|
-| `orderdesk/` | Captain (Orderdesk) | 3.57.3 | 28 |
+| `orderdesk/` | Captain (Orderdesk) | 3.57.4 | 29 |
 | `inspectie/` | Captain Compliance | 0.8.0 | 16 |
 
 Openbare repo: er staan geen sleutels, wachtwoorden, adressen of saldi in. De ondertekensleutel komt alleen uit de vier repository-secrets.
