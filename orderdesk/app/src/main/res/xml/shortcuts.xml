@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.56.1: korte en lange namen, 4 talen. 3.54.1: + Orderdesk dashboard. 3.52.0: lang drukken op het ⚓-icoon = direct naar een programma -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="start" android:enabled="true" android:icon="@drawable/sk_orderdesk"
+        android:shortcutShortLabel="@string/sk_start" android:shortcutLongLabel="@string/sk_start_lang">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="nl.schipper.orderdesk"
+            android:targetClass="nl.schipper.orderdesk.MainActivity">
+            <extra android:name="doel" android:value="start" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="genesis" android:enabled="true" android:icon="@drawable/sk_genesis"
+        android:shortcutShortLabel="@string/sk_genesis" android:shortcutLongLabel="@string/sk_genesis_lang">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="nl.schipper.orderdesk"
+            android:targetClass="nl.schipper.orderdesk.MainActivity">
+            <extra android:name="doel" android:value="genesis" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="inspectie" android:enabled="true" android:icon="@drawable/sk_inspectie"
+        android:shortcutShortLabel="@string/sk_inspectie" android:shortcutLongLabel="@string/sk_inspectie_lang">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="nl.schipper.orderdesk"
+            android:targetClass="nl.schipper.orderdesk.MainActivity">
+            <extra android:name="doel" android:value="inspectie" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="nu" android:enabled="true" android:icon="@drawable/sk_orderdesk"
+        android:shortcutShortLabel="@string/sk_nu" android:shortcutLongLabel="@string/sk_nu_lang">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="nl.schipper.orderdesk"
+            android:targetClass="nl.schipper.orderdesk.MainActivity">
+            <extra android:name="doel" android:value="nu" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,49 @@
+name: APK bouwen
+on:
+  workflow_dispatch:
+  push:
+    tags: ["apk-*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [orderdesk, inspectie]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ondertekensleutel uit de secrets
+        env:
+          CAPTAIN_KEYSTORE_BASE64: ${{ secrets.CAPTAIN_KEYSTORE_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$CAPTAIN_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/onderteken.keystore"
+          echo "CAPTAIN_KEYSTORE=$RUNNER_TEMP/onderteken.keystore" >> "$GITHUB_ENV"
+      - name: Eigen pc-adres invullen (optionele secret CAPTAIN_PC_ADRES, bijv. naam.tailnet.ts.net)
+        env:
+          CAPTAIN_PC_ADRES: ${{ secrets.CAPTAIN_PC_ADRES }}
+        run: |
+          if [ -n "$CAPTAIN_PC_ADRES" ]; then
+            grep -rl "jouw-pc.jouw-tailnet.ts.net" "${{ matrix.app }}" | xargs -r sed -i "s/jouw-pc\.jouw-tailnet\.ts\.net/$CAPTAIN_PC_ADRES/g"
+          fi
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.7" }
+      - name: APK bouwen en ondertekenen
+        working-directory: ${{ matrix.app }}
+        env:
+          CAPTAIN_KEYSTORE_WACHTWOORD: ${{ secrets.CAPTAIN_KEYSTORE_WACHTWOORD }}
+          CAPTAIN_SLEUTEL_ALIAS: ${{ secrets.CAPTAIN_SLEUTEL_ALIAS }}
+          CAPTAIN_SLEUTEL_WACHTWOORD: ${{ secrets.CAPTAIN_SLEUTEL_WACHTWOORD }}
+        run: gradle assembleDebug --no-daemon
+      - name: Sleutel opruimen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/onderteken.keystore"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-apk
+          path: ${{ matrix.app }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Inspectie" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#0B1A30</item>
+        <item name="android:navigationBarColor">#0B1A30</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

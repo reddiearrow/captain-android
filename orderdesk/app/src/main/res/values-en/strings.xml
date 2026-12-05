@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.56.1: korte namen (passen onder een icoon, max. 12 tekens) en lange namen voor het menu bij lang drukken; 4 talen -->
+<resources>
+    <string name="sk_start">⚓ Start menu</string>
+    <string name="sk_start_lang">Captain start menu</string>
+    <string name="sk_genesis">Genesis</string>
+    <string name="sk_genesis_lang">Genesis dashboard</string>
+    <string name="sk_inspectie">Compliance</string>
+    <string name="sk_inspectie_lang">Captain Compliance</string>
+    <string name="sk_nu">Orderdesk</string>
+    <string name="sk_nu_lang">Orderdesk dashboard</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "versie": "0.13.0",
+  "toelichting": "Lijst van apps in het keuzemenu. Een nieuwe app = één blok erbij. Geen sleutels of saldi hierin.",
+  "apps": [
+    {"id": "inspectie_app", "naam": "Captain Inspection", "icoon": "⚡", "omschrijving": "Inspecties, foto's en rapporten",
+     "soort": "web", "adres": "https://jouw-pc.jouw-tailnet.ts.net:9443", "reserve_adres": "https://jouw-pc.jouw-tailnet.ts.net:8443",
+     "titel_bevat": "Inspecti", "actief": true},
+    {"id": "captain_order_desk", "naam": "Captain Orderdesk", "icoon": "⚓", "omschrijving": "Opent de Captain Orderdesk-app (eigen beveiliging)",
+     "soort": "app", "pakket": "nl.schipper.orderdesk", "adres": "https://jouw-pc.jouw-tailnet.ts.net", "actief": true}
+  ]
+}
