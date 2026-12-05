@@ -127,8 +127,7 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (web.canGoBack()) web.goBack()
-                else if (!opBasis()) opslag.url?.let { load(it, "start") } ?: finish()   // 3.54.1: vanuit Genesis/Inspection terug naar het startmenu
+                if (web.canGoBack()) web.goBack()                    // 3.57.3: precies één stap terug; aan het begin = app dicht
                 else finish()
             }
         })
@@ -138,7 +137,10 @@ class MainActivity : AppCompatActivity() {
         }
         val url = opslag.url
         if (url.isNullOrBlank() || !Opslag.toegestaan(url)) askUrl()
-        else if (!naarDoel(intent)) load(url, intent?.getStringExtra("tab") ?: "start")       // 3.52.0: openen = startmenu
+        else if (!naarDoel(intent)) {                                                           // 3.57.3: Captain openen = dashboard van de pc
+            val tab = intent?.getStringExtra("tab")
+            if (tab != null) load(url, tab) else naarDoel(Intent().putExtra("doel", "captain"))
+        }
         ontgrendel()
         beginschermEenmalig()
     }
@@ -288,6 +290,7 @@ class MainActivity : AppCompatActivity() {
     private fun doelVan(i: Intent?): String? = i?.getStringExtra("doel") ?: when (i?.component?.className?.substringAfterLast('.')) {
         "GenesisIngang" -> "genesis"
         "InspectieIngang" -> "inspectie"
+        "OrderdeskIngang" -> "nu"
         else -> null
     }
 
@@ -297,7 +300,7 @@ class MainActivity : AppCompatActivity() {
         "genesis" -> getString(R.string.sk_genesis_lang)
         "inspectie" -> getString(R.string.sk_inspectie_lang)
         "nu" -> getString(R.string.sk_nu_lang)
-        else -> "Captain"
+        else -> "Captain"                                   // dashboard van de pc
     }
 
     private fun naarDoel(i: Intent?): Boolean {
@@ -307,10 +310,11 @@ class MainActivity : AppCompatActivity() {
         val basis = opslag.url ?: return false
         val host = Uri.parse(basis).host ?: return false
         when (doel) {
-            "genesis" -> web.loadUrl("https://$host:8443/genesis")
+            "captain", "start" -> web.loadUrl("https://$host:8443/genesis/")   // 3.57.3: Captain = het dashboard van de pc
+            "genesis" -> web.loadUrl("https://$host:8443/genesis/apps")          // 3.57.3: Genesis = programma's en knooppunt
             "inspectie" -> web.loadUrl("https://$host:8443/")
             "nu" -> load(basis, "nu")                                  // 3.54.1: Orderdesk-dashboard
-            else -> load(basis, "start")
+            else -> web.loadUrl("https://$host:8443/genesis/")
         }
         return true
     }
@@ -319,6 +323,9 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         huidigDoel = null; slotTitel?.text = "⚓ Captain"                 // 3.57.1: gewoon openen = Captain
         if (naarDoel(intent)) return
+        if (intent.action == Intent.ACTION_MAIN && intent.getStringExtra("tab") == null) {   // 3.57.3: het Captain-icoon = dashboard
+            naarDoel(Intent().putExtra("doel", "captain")); return
+        }
         val tab = intent.getStringExtra("tab") ?: return
         opslag.url?.let { load(it, tab) }
     }

@@ -2,8 +2,8 @@
 <!-- 3.56.1: korte namen (passen onder een icoon, max. 12 tekens) en lange namen voor het menu bij lang drukken; 4 talen -->
 <resources>
     <string name="app_name">Captain</string>
-    <string name="sk_start">⚓ Startmenu</string>
-    <string name="sk_start_lang">Captain startmenu</string>
+    <string name="sk_start">⚓ Captain</string>
+    <string name="sk_start_lang">Captain dashboard (pc)</string>
     <string name="sk_genesis">Genesis</string>
     <string name="sk_genesis_lang">Genesis dashboard</string>
     <string name="sk_inspectie">Compliance</string>

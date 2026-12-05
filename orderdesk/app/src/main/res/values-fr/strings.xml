@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 3.56.1: korte namen (passen onder een icoon, max. 12 tekens) en lange namen voor het menu bij lang drukken; 4 talen -->
 <resources>
-    <string name="sk_start">⚓ Menu</string>
-    <string name="sk_start_lang">Menu Captain</string>
+    <string name="sk_start">⚓ Captain</string>
+    <string name="sk_start_lang">Tableau Captain (PC)</string>
     <string name="sk_genesis">Genesis</string>
     <string name="sk_genesis_lang">Tableau Genesis</string>
     <string name="sk_inspectie">Conformité</string>

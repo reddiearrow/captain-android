@@ -49,8 +49,8 @@ android {
         applicationId = "nl.schipper.orderdesk"
         minSdk = 26
         targetSdk = 34
-        versionCode = 27
-        versionName = "3.57.2"
+        versionCode = 28
+        versionName = "3.57.3"
     }
     // 3.33.0: vaste ondertekening, zodat elke nieuwe APK (GitHub of maak_apk.bat) over de vorige heen installeert zonder
     // opnieuw koppelen. 3.56.3: de sleutel en de wachtwoorden staan NIET meer in de broncode (zie bovenaan dit bestand).
